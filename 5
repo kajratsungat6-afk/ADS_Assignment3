@@ -1,0 +1,26 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+pair<int, int> solve(vector<int>& a, int l, int r) {
+    if (l == r) return {a[l], a[l]};
+
+    int m = (l + r) / 2;
+
+    auto left = solve(a, l, m);
+    auto right = solve(a, m + 1, r);
+
+    int mn = min(left.first, right.first);
+    int mx = max(left.second, right.second);
+
+    return {mn, mx};
+}
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    auto res = solve(a, 0, a.size() - 1);
+
+    cout << "Min: " << res.first << endl;
+    cout << "Max: " << res.second << endl;
+}
