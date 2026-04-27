@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    int m = 11; // простое число >= размера массива (10)
+    vector<int> table(m, -1);
+
+    for (int x : a) {
+        int index = x % m;
+        int start = index; // запоминаем начало, чтобы не зависнуть
+
+        while (table[index] != -1) {
+            index = (index + 1) % m;
+
+            if (index == start) {
+                cout << "Table is full! Cannot insert " << x << endl;
+                break;
+            }
+        }
+
+        if (table[index] == -1) {
+            table[index] = x;
+        }
+    }
+
+    cout << "\nHash Table (M=11, Linear Probing):\n";
+    for (int i = 0; i < m; i++) {
+        cout << i << ": ";
+        if (table[i] == -1) cout << "empty";
+        else cout << table[i];
+        cout << endl;
+    }
+}
