@@ -1,0 +1,22 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    int target = 46;
+    int comparisons = 0;
+
+    for (int i = 0; i < a.size(); i++) {
+        comparisons++;
+
+        if (a[i] == target) {
+            cout << "Found at index " << i << endl;
+            break;
+        }
+    }
+
+    cout << "Comparisons: " << comparisons << endl;
+    cout << "Time complexity: O(n)" << endl;
+}
