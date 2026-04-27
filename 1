@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void print(vector<int> a) {
+    for (int x : a) cout << x << " ";
+    cout << endl;
+}
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    int n = a.size();
+
+    cout << "Original: ";
+    print(a);
+
+    for (int pass = 1; pass <= 3; pass++) {
+        bool swapped = false;
+
+        for (int i = 0; i < n - pass; i++) {
+            if (a[i] > a[i + 1]) {
+                swap(a[i], a[i + 1]);
+                swapped = true;
+            }
+        }
+
+        cout << "Pass " << pass << ": ";
+        print(a);
+
+        if (!swapped) {
+            cout << "Early Exit: array is already sorted!" << endl;
+            break;
+        }
+    }
+}
