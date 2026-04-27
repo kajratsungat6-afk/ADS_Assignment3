@@ -1,0 +1,31 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    int pivot = a[0];
+
+    vector<int> left, right;
+
+    for (int i = 1; i < a.size(); i++) {
+        if (a[i] < pivot)
+            left.push_back(a[i]);
+        else
+            right.push_back(a[i]);
+    }
+
+    cout << "Pivot: " << pivot << endl;
+
+    cout << "Left: ";
+    for (int x : left) cout << x << " ";
+
+    cout << "\nRight: ";
+    for (int x : right) cout << x << " ";
+
+    cout << "\nResult: ";
+    for (int x : left) cout << x << " ";
+    cout << pivot << " ";
+    for (int x : right) cout << x << " ";
+}
