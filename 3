@@ -1,0 +1,38 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+vector<int> mergeSort(vector<int> a) {
+    if (a.size() <= 1) return a;
+
+    int mid = a.size() / 2;
+
+    vector<int> left(a.begin(), a.begin() + mid);
+    vector<int> right(a.begin() + mid, a.end());
+
+    left  = mergeSort(left);
+    right = mergeSort(right);
+
+    vector<int> result;
+    int i = 0, j = 0;
+
+    while (i < left.size() && j < right.size()) {
+        if (left[i] < right[j])
+            result.push_back(left[i++]);
+        else
+            result.push_back(right[j++]);
+    }
+
+    while (i < left.size())  result.push_back(left[i++]);
+    while (j < right.size()) result.push_back(right[j++]);
+
+    return result;
+}
+
+int main() {
+    vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
+
+    a = mergeSort(a);
+
+    for (int x : a) cout << x << " ";
+}
