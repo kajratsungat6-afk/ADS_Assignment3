@@ -5,12 +5,12 @@ using namespace std;
 int main() {
     vector<int> a = {90, 41, 81, 87, 78, 94, 28, 73, 46, 42};
 
-    int m = 11; // простое число >= размера массива (10)
+    int m = 11; 
     vector<int> table(m, -1);
 
     for (int x : a) {
         int index = x % m;
-        int start = index; // запоминаем начало, чтобы не зависнуть
+        int start = index; 
 
         while (table[index] != -1) {
             index = (index + 1) % m;
